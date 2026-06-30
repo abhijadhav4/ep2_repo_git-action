@@ -1,0 +1,55 @@
+# ⚔️ Chhota Bheem vs Kirmada Battle Mission
+
+name: Protect Dholakpur - DevOps AI Tool
+
+on:
+
+  # 👹 Whenever Kirmada attacks Dholakpur
+  push:
+     branches:
+      - ci-branch
+
+  # 🤝 Whenever villagers request to join Bheem's army
+  pull_request:
+    branches:
+      - ci-branch
+
+
+jobs:
+
+  tests:
+
+    # 🏕️ Temporary Battle Camp (GitHub Runner)
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Jaggu collects the Kingdom Map or checkout code
+        uses: actions/checkout@v4
+
+      - name: Kalia brings Battle Weapons or setup nodejs
+        uses: actions/setup-node@v4
+
+        with:
+          node-version: "18"
+
+      - name: Raju gathers Food and Weapons or install dependencies
+        run: npm install
+
+      - name: Bheem tests the Army before battle
+        run: npm test
+
+
+#  final-battle:
+#
+#    battle-camp: ubuntu-latest
+#
+#    battle-after: prepare-army
+#
+#    battle-steps:
+#
+#      - mission-name: Jaggu collects the Kingdom Map
+#        use-royal-helper: actions/checkout@v4
+#
+#      - mission-name: Build the Battle Chariot
+#        bheem-command: docker build -t devops-ai-tool:${battle-id} .
